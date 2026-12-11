@@ -2,6 +2,7 @@
 // FlClash SecretLisa
 // Based on FlClash-Scripts
 // https://github.com/teressalodas/Flclash-Scripts
+// https://wiki.metacubex.one/config/dns/#geoip
 // ============================================================
 
 // ============================================================
@@ -32,6 +33,18 @@ const CONFIG = {
 
   // DNS
   fakeIpFilter: ["+.secretlisa.com"],
+  dnsNameserver: [
+    "https://dns.pub/dns-query",
+    "tls://119.29.29.29",
+    "https://dns.alidns.com/dns-query",
+    "tls://223.5.5.5",
+  ],
+  dnsFallback: [
+    "https://dns.google/dns-query",
+    "tls://8.8.8.8",
+    "https://cloudflare-dns.com/dns-query",
+    "tls://1.1.1.1",
+  ],
 
   // 规则集更新间隔
   ruleProviderInterval: 86400,
@@ -582,15 +595,14 @@ function processDns(config) {
     ...new Set([...currentFilters, ...CONFIG.fakeIpFilter]),
   ];
 
+  const currentNameserver = config.dns.nameserver || [];
+  config.dns.nameserver = [
+    ...new Set([...currentNameserver, ...CONFIG.dnsNameserver]),
+  ];
+
   const currentFallback = config.dns.fallback || [];
   config.dns.fallback = [
-    ...new Set([
-      ...currentFallback,
-      "https://dns.google",
-      "tls://8.8.8.8",
-      "https://1.1.1",
-      "tls://1.1.1.1",
-    ]),
+    ...new Set([...currentFallback, ...CONFIG.dnsFallback]),
   ];
 }
 
