@@ -581,6 +581,17 @@ function processDns(config) {
   config.dns["fake-ip-filter"] = [
     ...new Set([...currentFilters, ...CONFIG.fakeIpFilter]),
   ];
+
+  const currentFallback = config.dns.fallback || [];
+  config.dns.fallback = [
+    ...new Set([
+      ...currentFallback,
+      "https://dns.google",
+      "tls://8.8.8.8",
+      "https://1.1.1",
+      "tls://1.1.1.1",
+    ]),
+  ];
 }
 
 // ============================================================
