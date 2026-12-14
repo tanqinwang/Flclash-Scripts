@@ -74,7 +74,7 @@ const ICONS = {
   SG: "Singapore.png",
   TW: "Taiwan.png",
   US: "United_States.png",
-  CURSOR: "AI.png",
+  AI: "AI.png",
   DIRECT: "Direct.png",
   REJECT: "Reject.png",
   AVAILABLE: "Available.png",
@@ -94,6 +94,12 @@ function getIcon(name) {
 // ============================================================
 
 const rules = [
+  "PROCESS-NAME-REGEX,ChatGPT,AI",
+  "DOMAIN-KEYWORD,chatgpt,AI",
+  "RULE-SET,openai,AI",
+  "RULE-SET,gemini,AI",
+  "RULE-SET,cursor,AI",
+
   // custom
   "DOMAIN-SUFFIX,secretlisa.com,DIRECT,no-resolve",
   "DOMAIN-SUFFIX,cloudflarestorage.com,DIRECT,no-resolve",
@@ -129,7 +135,6 @@ const rules = [
   "DOMAIN-KEYWORD,truthsocial,US",
 
   "GEOSITE,category-ads-all,REJECT",
-  // "RULE-SET,adblock,REJECT",
 
   // 规则集
   "RULE-SET,direct,DIRECT",
@@ -145,10 +150,6 @@ const rules = [
   "RULE-SET,lancidr,DIRECT,no-resolve",
   "RULE-SET,cncidr,DIRECT,no-resolve",
   // "RULE-SET,applications,DIRECT",
-
-  "RULE-SET,openai,SG",
-  "RULE-SET,chatgpt,SG",
-  "RULE-SET,cursor,CURSOR",
 
   // 其他规则
   "GEOIP,LAN,DIRECT,no-resolve",
@@ -320,7 +321,7 @@ function processProxies(config) {
     "SG",
     "TW",
     "US",
-    "CURSOR",
+    "AI",
     "手动选择",
   ]);
 
@@ -452,12 +453,13 @@ function getProxyGroups(data) {
     "exclude-filter": "(?i)Traffic|Expire",
   });
 
-  // CURSOR
+  // AI
   groups.push({
     ...CONFIG.healthCheck,
-    name: "CURSOR",
+    name: "AI",
     type: "select",
-    icon: getIcon("CURSOR"),
+    icon: getIcon("AI"),
+    "default-selected": "SG",
     proxies: ["DIRECT", "HK", "JP", "SG", "TW", "US"],
   });
 
@@ -473,21 +475,9 @@ const RULE_PROVIDER_BASE = {
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/",
     path: "./ruleset/loyalsoldier/",
   },
-  blackmatrix7: {
-    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/",
-    path: "./ruleset/blackmatrix7/",
-  },
-  g4free: {
-    url: "https://raw.githubusercontent.com/G4free/clash-ruleset/main/ruleset/",
-    path: "./ruleset/G4free/",
-  },
   skywalkerJi: {
     url: "https://raw.githubusercontent.com/SkywalkerJi/Clash-Rules/refs/heads/master/AI/",
     path: "./ruleset/SkywalkerJi/",
-  },
-  reiji007: {
-    url: "https://raw.githubusercontent.com/REIJI007/AdBlock_Rule_For_Clash/main/",
-    path: "./ruleset/REIJI007/",
   },
 };
 
@@ -526,7 +516,6 @@ function getRuleProviders() {
   const ruleProviders = {
     direct: loyalsoldierRule("direct", "domain"),
     proxy: loyalsoldierRule("proxy", "domain"),
-    reject: loyalsoldierRule("reject", "domain"),
     private: loyalsoldierRule("private", "domain"),
     apple: loyalsoldierRule("apple", "domain"),
     icloud: loyalsoldierRule("icloud", "domain"),
@@ -536,29 +525,22 @@ function getRuleProviders() {
     telegramcidr: loyalsoldierRule("telegramcidr", "ipcidr"),
     lancidr: loyalsoldierRule("lancidr", "ipcidr"),
     cncidr: loyalsoldierRule("cncidr", "ipcidr"),
-    applications: loyalsoldierRule("applications", "classical"),
     openai: thirdPartyRule(
-      "blackmatrix7",
+      "skywalkerJi",
       "OpenAI.yaml",
       "openai.yaml",
       "classical",
     ),
-    chatgpt: thirdPartyRule(
-      "g4free",
-      "ChatGPT.yaml",
-      "chatgpt.yaml",
+    gemini: thirdPartyRule(
+      "skywalkerJi",
+      "Gemini.yaml",
+      "gemini.yaml",
       "classical",
     ),
     cursor: thirdPartyRule(
       "skywalkerJi",
       "Cursor.yaml",
       "cursor.yaml",
-      "classical",
-    ),
-    adblock: thirdPartyRule(
-      "reiji007",
-      "adblock_reject.yaml",
-      "adblock_reject.yaml",
       "classical",
     ),
   };
