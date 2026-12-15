@@ -27,10 +27,10 @@ const ruleOptionsEnable = {
   Microsoft: true, // Microsoft服务
   Apple: true, // Apple服务
   Telegram: true, // Telegram通讯软件
-  Steam: true, // Steam游戏平台
-  TikTok: true, // TikTok视频平台
+  Steam: false, // Steam游戏平台
+  TikTok: false, // TikTok视频平台
   Twitter: false, // Twitter社交平台
-  Reddit: true, // Reddit论坛
+  Reddit: false, // Reddit论坛
   Meta: false, // Meta服务
   Line: false, // Line通讯软件
   Netflix: false, // Netflix视频平台
@@ -53,10 +53,10 @@ const ruleOptionsEnable = {
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
-  生成地区自动选择组: true, // 是否生成地区自动选择策略组
+  生成地区自动选择组: false, // 是否生成地区自动选择策略组
   隐藏地区手动选择组: false, // 是否隐藏地区手动选择策略组
-  生成高低倍率组: true, // 是否生成低倍率/高倍率策略组
-  生成家宽节点组: true, // 是否生成家宽（住宅/原生 IP）节点策略组
+  生成高低倍率组: false, // 是否生成低倍率/高倍率策略组
+  生成家宽节点组: false, // 是否生成家宽（住宅/原生 IP）节点策略组
   分流组添加所有节点: false, // 是否为分流策略组添加所有节点
   过滤低倍率节点: false, // 是否过滤低倍率节点
   过滤高倍率节点: false, // 是否过滤高倍率节点
