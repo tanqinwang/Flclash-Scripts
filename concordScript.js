@@ -87,8 +87,8 @@ const prefixRules = [
   "PROCESS-NAME-REGEX,akd,DIRECT",
   "PROCESS-NAME-REGEX,accountsd,DIRECT",
 
-  "DOMAIN-KEYWORD,appsflyer,PROXY", // 在reject里
-  "DOMAIN-KEYWORD,applovin,PROXY", // 在reject里
+  "DOMAIN-KEYWORD,appsflyer,默认代理", // 在reject里
+  "DOMAIN-KEYWORD,applovin,默认代理", // 在reject里
 
   // 私有网络直连
   'RULE-SET,private,DIRECT',
